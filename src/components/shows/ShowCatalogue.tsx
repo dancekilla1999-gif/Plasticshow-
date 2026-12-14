@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ShowTile } from '@/components/ui/ShowTile';
-import { SHOWS, SHOW_CATEGORIES, type ShowCategory } from '@/content/shows';
+import { LISTED_SHOWS, SHOW_CATEGORIES, type ShowCategory } from '@/content/shows';
 
 /**
  * Filterable repertoire mosaic. Filtering is client-side over a fixed list, so
@@ -13,7 +13,7 @@ export function ShowCatalogue() {
   const [filter, setFilter] = useState<ShowCategory | 'all'>('all');
 
   const shows = useMemo(
-    () => (filter === 'all' ? SHOWS : SHOWS.filter((s) => s.category === filter)),
+    () => (filter === 'all' ? LISTED_SHOWS : LISTED_SHOWS.filter((s) => s.category === filter)),
     [filter],
   );
 
@@ -27,7 +27,7 @@ export function ShowCatalogue() {
         {SHOW_CATEGORIES.map((cat) => {
           const active = filter === cat.id;
           const count =
-            cat.id === 'all' ? SHOWS.length : SHOWS.filter((s) => s.category === cat.id).length;
+            cat.id === 'all' ? LISTED_SHOWS.length : LISTED_SHOWS.filter((s) => s.category === cat.id).length;
           return (
             <button
               key={cat.id}

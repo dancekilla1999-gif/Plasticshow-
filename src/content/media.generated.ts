@@ -1380,15 +1380,6 @@ export const MEDIA_MANIFEST = {
     ],
     "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBgCdASoUACQAPu1kqk4ppaQiKrgN+TAdiUAWo2hYaefbyldi3viKQIdPfMOXftvk23uV7D7g46bgAP7pjB+cM98UgT7uqjESB5/gQsd21EXg4DUiTA0CaorJR4A4ly6NZ539rcjes39vn5cSEUSkizqkgj2JMXK2/0lW2Jg1ZkIGS5uBoMze+V4xyH5pttHSwwxEeYzAdKQ7fyAAAA=="
   },
-  "gzhel-9": {
-    "width": 720,
-    "height": 1280,
-    "widths": [
-      480,
-      720
-    ],
-    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBgCdASoUACQAPuVao02pJKMiNVgMASAciWIAp0ckv5QwnpMZY5T6uAWKWZmSqaTOp6Sb7pC6R/FwYgAA/jEaCIcKcCgvyyZnccgO79ktKvPaCgwi/dkf2BHvHZdY+Spi3VxnyjrLgJh6Q12xxHRjHM8Vcmn8TEhQAtYXuHPznarBUZ3rmJPLUDGhLbHYv5oWtXUPcjU2AIWQAAA="
-  },
   "ironiya-sudby-1": {
     "width": 788,
     "height": 1400,

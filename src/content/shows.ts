@@ -26,13 +26,17 @@ export type Show = {
   costume: string;
   /** Link to the full-length recording (Google Drive), shown under the preview. */
   fullVideoUrl?: string;
-  /** True where the archive holds only video, so the cover is a video still. */
-  coverFromVideo?: boolean;
   /**
    * Designed stand-in. The piece is in the repertoire, but no photograph of it
    * has been sent yet — the cover is a plate, not another number's picture.
    */
   awaitingPhoto?: boolean;
+  /**
+   * Unpublished. Stays in this list so it can go live by flipping the flag,
+   * but it is left out of the catalogue, gallery and sitemap, and its page
+   * is noindex.
+   */
+  hidden?: boolean;
   /** object-position on catalogue tiles, where a tall frame still shows most of the shot. */
   coverPosition?: string;
   /** object-position on the wide page hero, which crops a tall frame to a thin band. */
@@ -77,7 +81,6 @@ export const SHOWS: Show[] = [
     cover: 'devushka-v-bokale-1',
     stills: [],
     costume: 'Костюм с жемчужной отделкой, стеклянный бокал на высокой ножке.',
-    coverFromVideo: true,
     coverPosition: 'object-[50%_36%]',
   },
   {
@@ -87,7 +90,7 @@ export const SHOWS: Show[] = [
     category: 'fashion',
     tagline: 'Бордовая роза вместо лица',
     intro:
-      'Студийный кадр: огромная бордовая роза закрывает лицо, платье того же цвета с открытой спиной и собранной драпировкой у бедра.',
+      'Номер в одном цвете: объёмная бордовая роза закрывает лицо, платье с открытой спиной и драпировкой, собранной у бедра.',
     palette: ['#14060a', '#8a1c38'],
     cover: 'rozy-burgundy-1',
     stills: [],
@@ -115,13 +118,15 @@ export const SHOWS: Show[] = [
     latin: 'PRADO',
     category: 'fashion',
     tagline: 'Зонт из перьев и красные платья',
-    intro:
-      'Номер с большим зонтом из перьев и красными платьями. Записи в архиве сайта пока нет — на карточке заглушка.',
+    intro: 'Номер с большим зонтом из перьев и красными платьями.',
     palette: ['#0a0a0c', '#d9b98a'],
     cover: 'prado-1',
     stills: [],
     costume: 'Красные платья, большой зонт из перьев.',
     awaitingPhoto: true,
+    // Publish by setting hidden to false and adding public/video/prado.mp4
+    // (the cover should be a still of the feather umbrella from that clip).
+    hidden: true,
   },
   {
     slug: 'abrakadabra',
@@ -148,7 +153,7 @@ export const SHOWS: Show[] = [
       'Номер, вдохновлённый гжельской росписью: белые костюмы с синим орнаментом, объёмные кокошники и воздушные рукава. Нарядная сценическая подача соединяет русский декоративный мотив с современной пластикой.',
     palette: ['#080b14', '#3d67b0'],
     cover: 'gzhel-10',
-    stills: ['gzhel-9', 'gzhel-3', 'gzhel-1', 'gzhel-2', 'gzhel-4', 'gzhel-5', 'gzhel-6', 'gzhel-7', 'gzhel-8'],
+    stills: ['gzhel-3', 'gzhel-1', 'gzhel-2', 'gzhel-4', 'gzhel-5', 'gzhel-6', 'gzhel-7', 'gzhel-8'],
     costume: 'Бело-синие костюмы с орнаментом, кокошники, полупрозрачные рукава из органзы.',
     coverPosition: 'object-[50%_24%]',
     fullVideoUrl: 'https://drive.google.com/file/d/1u9vJcpfsylGLKK_2KE2AcG2G3pQmzLlS/view',
@@ -580,7 +585,6 @@ export const SHOWS: Show[] = [
     cover: 'kabare-1',
     stills: [],
     costume: 'Красные корсеты, перьевые веера, чулки.',
-    coverFromVideo: true,
   },
   {
     slug: 'pakahontas',
@@ -593,7 +597,6 @@ export const SHOWS: Show[] = [
     cover: 'pakahontas-1',
     stills: [],
     costume: 'Кожа с бахромой, массивные украшения, перья.',
-    coverFromVideo: true,
   },
   {
     slug: 'fil-gud',
@@ -606,7 +609,6 @@ export const SHOWS: Show[] = [
     cover: 'fil-gud-1',
     stills: [],
     costume: 'Облегающие костюмы с бахромой.',
-    coverFromVideo: true,
   },
   {
     slug: 'shardzha',
@@ -619,7 +621,6 @@ export const SHOWS: Show[] = [
     cover: 'shardzha-1',
     stills: [],
     costume: 'Чёрные костюмы, серебряные уборы с подвесками, широкие браслеты.',
-    coverFromVideo: true,
   },
   {
     slug: 'shah-i-mat',
@@ -632,7 +633,6 @@ export const SHOWS: Show[] = [
     cover: 'shah-i-mat-1',
     stills: [],
     costume: 'Чёрно-белая палитра.',
-    coverFromVideo: true,
   },
   {
     slug: 'ironiya-sudby',
@@ -645,9 +645,12 @@ export const SHOWS: Show[] = [
     cover: 'ironiya-sudby-1',
     stills: [],
     costume: 'Новогодняя сценография и костюмы под сюжет.',
-    coverFromVideo: true,
   },
 ];
 
 export const getShow = (slug: string) => SHOWS.find((s) => s.slug === slug);
-export const FEATURED_SHOWS = SHOWS.filter((s) => s.featured);
+
+/** Pieces that appear on the site. Hidden entries stay in SHOWS for one-flag publishing. */
+export const LISTED_SHOWS = SHOWS.filter((show) => !show.hidden);
+
+export const FEATURED_SHOWS = LISTED_SHOWS.filter((s) => s.featured);

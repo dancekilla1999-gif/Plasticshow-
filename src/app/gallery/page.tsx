@@ -3,7 +3,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { HorizontalReel } from '@/components/gallery/HorizontalReel';
 import { Lightbox, type LightboxItem } from '@/components/gallery/Lightbox';
 import { CTABand } from '@/components/ui/CTABand';
-import { SHOWS } from '@/content/shows';
+import { LISTED_SHOWS } from '@/content/shows';
 import { COSTUMES } from '@/content/costumes';
 import type { MediaSlug } from '@/lib/media';
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // The reel leads with the most cinematic frames; the grid holds everything.
-const REEL = SHOWS.filter((show) => !show.awaitingPhoto).map((show) => ({
+const REEL = LISTED_SHOWS.filter((show) => !show.awaitingPhoto).map((show) => ({
   slug: show.cover,
   title: show.title,
   caption: `${show.title} — ${show.tagline}`,
@@ -23,7 +23,7 @@ const REEL = SHOWS.filter((show) => !show.awaitingPhoto).map((show) => ({
 
 const GRID: LightboxItem[] = [
   // Every frame the archive holds for every piece — cover plus stills.
-  ...SHOWS.flatMap((show) =>
+  ...LISTED_SHOWS.flatMap((show) =>
     (show.awaitingPhoto ? show.stills : [show.cover, ...show.stills]).map((slug) => ({
       slug,
       title: show.title,

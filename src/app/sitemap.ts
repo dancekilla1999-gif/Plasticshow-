@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE, NAV } from '@/content/site';
-import { SHOWS } from '@/content/shows';
+import { LISTED_SHOWS } from '@/content/shows';
 import { CITIES } from '@/content/pricing';
 
 export const dynamic = 'force-static';
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: item.href === '/' ? 1 : 0.8,
   }));
 
-  const shows = SHOWS.map((show) => ({
+  const shows = LISTED_SHOWS.map((show) => ({
     url: `${SITE.url}/shows/${show.slug}/`,
     lastModified: now,
     changeFrequency: 'monthly' as const,
