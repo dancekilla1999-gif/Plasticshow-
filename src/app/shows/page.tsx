@@ -8,7 +8,7 @@ import { SITE } from '@/content/site';
 export const metadata: Metadata = {
   title: 'Репертуар',
   description:
-    'Девять постановок Plastic Show: ЧЁРНАЯ РОЗА, MATRIX, КРИСТАЛЛ, RED VELVET, БЕЛЫЙ БАЛ, ХОХЛОМА, БЕЛЫЙ ЛЕБЕДЬ, НОВОГОДНЕЕ КАБАРЕ, НУАР.',
+    'Репертуар Plastic Show: готовые номера под площадку и хронометраж — фолк, fashion, классика, трибьюты и новогодние постановки.',
   alternates: { canonical: '/shows' },
 };
 

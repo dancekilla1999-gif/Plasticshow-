@@ -38,6 +38,12 @@ export const VIDEO_MANIFEST = {
     "seconds": 20,
     "kb": 3527
   },
+  "devushka-v-bokale": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 35,
+    "kb": 3751
+  },
   "dikie-zemli": {
     "w": 1280,
     "h": 720,

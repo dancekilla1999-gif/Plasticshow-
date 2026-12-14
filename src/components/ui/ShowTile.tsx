@@ -40,7 +40,7 @@ export function ShowTile({
         alt={`${show.title} — ${show.tagline}`}
         sizes={sizes}
         priority={eager}
-        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+        className={`h-full w-full object-cover ${show.coverPosition ?? ''} transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]`}
       />
 
       {video && <HoverVideo src={`/video/${show.slug}.mp4`} active={hover} />}

@@ -28,6 +28,15 @@ export type Show = {
   fullVideoUrl?: string;
   /** True where the archive holds only video, so the cover is a video still. */
   coverFromVideo?: boolean;
+  /**
+   * Designed stand-in. The piece is in the repertoire, but no photograph of it
+   * has been sent yet — the cover is a plate, not another number's picture.
+   */
+  awaitingPhoto?: boolean;
+  /** object-position on catalogue tiles, where a tall frame still shows most of the shot. */
+  coverPosition?: string;
+  /** object-position on the wide page hero, which crops a tall frame to a thin band. */
+  heroPosition?: string;
   /** Marks the pieces that lead the home page's featured grid. */
   featured?: boolean;
   /** Wider tile in the catalogue mosaic. */
@@ -57,6 +66,78 @@ export const CATEGORY_LABEL: Record<ShowCategory, string> = {
 
 export const SHOWS: Show[] = [
   {
+    slug: 'devushka-v-bokale',
+    title: 'ДЕВУШКА В БОКАЛЕ',
+    latin: 'IN THE GLASS',
+    category: 'show',
+    tagline: 'Номер внутри гигантского бокала',
+    intro:
+      'Артистка работает внутри огромного стеклянного бокала на кованой ножке. Костюм с жемчужной отделкой, вокруг чаши — кольцо ламп и красный свет.',
+    palette: ['#07060a', '#c8102e'],
+    cover: 'devushka-v-bokale-1',
+    stills: [],
+    costume: 'Костюм с жемчужной отделкой, стеклянный бокал на высокой ножке.',
+    coverFromVideo: true,
+    coverPosition: 'object-[50%_36%]',
+  },
+  {
+    slug: 'rozy-burgundy',
+    title: 'РОЗЫ БУРГУНДИ',
+    latin: 'BURGUNDY ROSES',
+    category: 'fashion',
+    tagline: 'Бордовая роза вместо лица',
+    intro:
+      'Студийный кадр: огромная бордовая роза закрывает лицо, платье того же цвета с открытой спиной и собранной драпировкой у бедра.',
+    palette: ['#14060a', '#8a1c38'],
+    cover: 'rozy-burgundy-1',
+    stills: [],
+    costume: 'Бордовое платье с открытой спиной, объёмная роза.',
+    coverPosition: 'object-[50%_32%]',
+  },
+  {
+    slug: 'vinterfel',
+    title: 'ВИНТЕРФЕЛ',
+    latin: 'WINTERFELL',
+    category: 'show',
+    tagline: 'Белые шубы и ледяные короны',
+    intro:
+      'Четыре артистки в белых шубах с меховой оторочкой и серебряных коронах. Синие лучи собирают их в одну линию.',
+    palette: ['#080b14', '#6ea8e0'],
+    cover: 'vinterfel-1',
+    stills: [],
+    costume: 'Белые шубы с мехом, широкие пояса, серебряные короны.',
+    coverPosition: 'object-[50%_22%]',
+    heroPosition: 'object-[50%_48%]',
+  },
+  {
+    slug: 'prada',
+    title: 'ПРАДА',
+    latin: 'PRADA',
+    category: 'fashion',
+    tagline: 'Кадр номера ещё не прислан',
+    intro:
+      'Номер есть в репертуаре. Фотография для карточки ещё не прислана — пока здесь заглушка, без чужого кадра.',
+    palette: ['#0a0a0c', '#d9b98a'],
+    cover: 'prada-1',
+    stills: [],
+    costume: 'Костюм на фото пока не показан.',
+    awaitingPhoto: true,
+  },
+  {
+    slug: 'abrakadabra',
+    title: 'АБРАКАДАБРА',
+    latin: 'ABRACADABRA',
+    category: 'show',
+    tagline: 'Кадр номера ещё не прислан',
+    intro:
+      'Номер есть в репертуаре. Фотография для карточки ещё не прислана — пока здесь заглушка, без чужого кадра.',
+    palette: ['#0c0610', '#c8102e'],
+    cover: 'abrakadabra-1',
+    stills: [],
+    costume: 'Костюм на фото пока не показан.',
+    awaitingPhoto: true,
+  },
+  {
     slug: 'gzhel',
     title: 'ГЖЕЛЬ',
     latin: 'GZHEL',
@@ -65,9 +146,10 @@ export const SHOWS: Show[] = [
     intro:
       'Номер, вдохновлённый гжельской росписью: белые костюмы с синим орнаментом, объёмные кокошники и воздушные рукава. Нарядная сценическая подача соединяет русский декоративный мотив с современной пластикой.',
     palette: ['#080b14', '#3d67b0'],
-    cover: 'gzhel-3',
-    stills: ['gzhel-1', 'gzhel-2', 'gzhel-4', 'gzhel-5', 'gzhel-6', 'gzhel-7', 'gzhel-8'],
+    cover: 'gzhel-10',
+    stills: ['gzhel-9', 'gzhel-3', 'gzhel-1', 'gzhel-2', 'gzhel-4', 'gzhel-5', 'gzhel-6', 'gzhel-7', 'gzhel-8'],
     costume: 'Бело-синие костюмы с орнаментом, кокошники, полупрозрачные рукава из органзы.',
+    coverPosition: 'object-[50%_24%]',
     fullVideoUrl: 'https://drive.google.com/file/d/1u9vJcpfsylGLKK_2KE2AcG2G3pQmzLlS/view',
   },
   {
@@ -104,13 +186,14 @@ export const SHOWS: Show[] = [
     title: 'СНЕЖНЫЕ КОРОЛЕВЫ',
     latin: 'SNOW QUEENS',
     category: 'ny',
-    tagline: 'Короны, кристаллы, глиттер',
+    tagline: 'Короны, пачки и светящиеся сферы',
     intro:
-      'Ледяная белизна, кристаллы на коже и короны — номер рассчитан на тёмную сцену и контровой свет.',
+      'Белые пачки, короны и кристаллы на коже. Светящиеся сферы держат линию номера на тёмной сцене.',
     palette: ['#0b0b10', '#a9b8d6'],
-    cover: 'snezhnye-korolevy-2',
-    stills: ['snezhnye-korolevy-1', 'snezhnye-korolevy-3', 'snezhnye-korolevy-4'],
-    costume: 'Короны, кристаллы, глиттер, белые корсеты.',
+    cover: 'snezhnye-korolevy-5',
+    stills: ['snezhnye-korolevy-2', 'snezhnye-korolevy-1', 'snezhnye-korolevy-3', 'snezhnye-korolevy-4'],
+    costume: 'Короны, кристальные корсеты, белые пачки, светящиеся сферы.',
+    coverPosition: 'object-[50%_32%]',
     featured: true,
   },
   {
@@ -138,7 +221,7 @@ export const SHOWS: Show[] = [
       'Самая большая фотосессия архива: красный шёлк, цветочные головные уборы, веера и восточная пластика.',
     palette: ['#0c0607', '#b3202f'],
     cover: 'aziya-3',
-    stills: ['aziya-4', 'aziya-6', 'aziya-9', 'aziya-14', 'aziya-18'],
+    stills: ['aziya-21', 'aziya-22', 'aziya-4', 'aziya-6', 'aziya-9', 'aziya-14', 'aziya-18'],
     costume: 'Шёлковые кимоно, цветочные уборы, веера.',
     featured: true,
   },
@@ -337,7 +420,7 @@ export const SHOWS: Show[] = [
     intro: 'Красные атласные платья и золотые перьевые накидки на тёмной сцене.',
     palette: ['#0a0607', '#c8102e'],
     cover: 'feniks-1',
-    stills: ['feniks-2'],
+    stills: ['feniks-2', 'feniks-3', 'feniks-4'],
     costume: 'Алые атласные платья, золотые перьевые накидки.',
   },
   {

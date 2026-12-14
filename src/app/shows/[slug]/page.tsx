@@ -89,7 +89,7 @@ export default async function ShowPage({ params }: Params) {
             alt={`${show.title} — ${show.tagline}`}
             sizes="100vw"
             priority
-            className={`h-full w-full object-cover ${show.slug === 'gzhel' ? 'object-[50%_20%]' : ''}`}
+            className={`h-full w-full object-cover ${show.heroPosition ?? show.coverPosition ?? ''}`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-void via-void/60 to-void/35" />
           <div
@@ -141,6 +141,12 @@ export default async function ShowPage({ params }: Params) {
             {show.coverFromVideo && (
               <p className="mt-10 max-w-xl text-sm leading-relaxed text-ash" data-reveal>
                 Обложка — кадр из видеозаписи номера: фотосессия этой постановки ещё не снималась.
+              </p>
+            )}
+
+            {show.awaitingPhoto && (
+              <p className="mt-10 max-w-xl text-sm leading-relaxed text-ash" data-reveal>
+                Фотография этого номера ещё не прислана. На карточке — заглушка, не кадр другой постановки.
               </p>
             )}
           </div>

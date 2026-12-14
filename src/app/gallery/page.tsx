@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // The reel leads with the most cinematic frames; the grid holds everything.
-const REEL = SHOWS.map((show) => ({
+const REEL = SHOWS.filter((show) => !show.awaitingPhoto).map((show) => ({
   slug: show.cover,
   title: show.title,
   caption: `${show.title} — ${show.tagline}`,
@@ -24,7 +24,7 @@ const REEL = SHOWS.map((show) => ({
 const GRID: LightboxItem[] = [
   // Every frame the archive holds for every piece — cover plus stills.
   ...SHOWS.flatMap((show) =>
-    [show.cover, ...show.stills].map((slug) => ({
+    (show.awaitingPhoto ? show.stills : [show.cover, ...show.stills]).map((slug) => ({
       slug,
       title: show.title,
       caption: `${show.title} — ${show.tagline}`,
