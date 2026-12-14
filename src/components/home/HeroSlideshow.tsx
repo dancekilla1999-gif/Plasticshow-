@@ -15,10 +15,10 @@ type Slide = {
 const SLIDES: Slide[] = [
   { wide: 'novyy-god-5', tall: 'novyy-god-2', pos: '50% 30%', alt: 'Номер «Новый год» на сцене' },
   { wide: 'gzhel-3', tall: 'gzhel-3', pos: '50% 20%', alt: 'Номер «Гжель» на сцене' },
-  { wide: 'gzhel-7', tall: 'gzhel-7', pos: '50% 20%', alt: 'Номер «Гжель»: бело-синие костюмы' },
+  { wide: 'gzhel-10', tall: 'gzhel-10', pos: '50% 24%', alt: 'Номер «Гжель»: бело-синие кокошники' },
   { wide: 'kombinatsiya-1', tall: 'kombinatsiya-8', pos: '50% 45%', alt: 'Номер «Комбинация»: шубы, ёлка, ретро-квартира' },
   { wide: 'novyy-god-8', tall: 'novyy-god-1', pos: '50% 30%', alt: 'Артистки в красных корсетах и белых варежках' },
-  { wide: 'snezhnye-korolevy-1', tall: 'snezhnye-korolevy-2', pos: '50% 28%', alt: 'Номер «Снежные королевы»: короны и кристаллы' },
+  { wide: 'snezhnye-korolevy-5', tall: 'snezhnye-korolevy-5', pos: '50% 32%', alt: 'Номер «Снежные королевы»: короны и светящиеся сферы' },
   { wide: 'novyy-god-7', tall: 'novyy-god-3', pos: '50% 35%', alt: 'Номер «Новый год»: красные корсеты' },
   { wide: 'novyy-god-4', tall: 'snezhnye-korolevy-3', pos: '50% 30%', alt: 'Новогодний номер Plastic Show' },
 ];

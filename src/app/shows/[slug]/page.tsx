@@ -5,23 +5,28 @@ import { Media } from '@/components/ui/Media';
 import { ButtonLink } from '@/components/ui/Button';
 import { Lightbox } from '@/components/gallery/Lightbox';
 import { InlineVideo } from '@/components/ui/InlineVideo';
-import { SHOWS, CATEGORY_LABEL, getShow } from '@/content/shows';
+import { LISTED_SHOWS, CATEGORY_LABEL, getShow } from '@/content/shows';
 import { videoFor } from '@/content/videos';
 import { SITE } from '@/content/site';
 import { whatsappLink } from '@/lib/whatsapp';
+import { mediaFallback } from '@/lib/media';
+import { displayTitleSize } from '@/lib/displayTitle';
 
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return SHOWS.map((show) => ({ slug: show.slug }));
+  return LISTED_SHOWS.map((show) => ({ slug: show.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const show = getShow(slug);
-  if (!show) return { title: 'Постановка не найдена' };
+  if (!show || show.hidden) {
+    return { title: 'Постановка не найдена', robots: { index: false, follow: false } };
+  }
 
   const description = `${show.title} — ${show.tagline}. ${show.intro}`;
+  const image = mediaFallback(show.cover);
   return {
     title: show.title,
     description,
@@ -29,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: {
       title: `${show.title} — ${SITE.name}`,
       description,
-      images: [{ url: `/media/${show.cover}-1200.webp`, alt: show.title }],
+      images: [{ url: image, alt: show.title }],
     },
   };
 }
@@ -37,11 +42,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ShowPage({ params }: Params) {
   const { slug } = await params;
   const show = getShow(slug);
-  if (!show) notFound();
+  if (!show || show.hidden) notFound();
   const video = videoFor(show);
 
-  const index = SHOWS.findIndex((s) => s.slug === show.slug);
-  const next = SHOWS[(index + 1) % SHOWS.length];
+  const index = LISTED_SHOWS.findIndex((s) => s.slug === show.slug);
+  const next = LISTED_SHOWS[(index + 1) % LISTED_SHOWS.length];
+  const image = `${SITE.url}${mediaFallback(show.cover)}`;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -49,7 +55,7 @@ export default async function ShowPage({ params }: Params) {
     name: show.title,
     description: show.intro,
     url: `${SITE.url}/shows/${show.slug}/`,
-    image: `${SITE.url}/media/${show.cover}-1200.webp`,
+    image,
     performer: { '@type': 'PerformingGroup', name: SITE.name },
   };
 
@@ -59,7 +65,7 @@ export default async function ShowPage({ params }: Params) {
     '@type': 'VideoObject',
     name: `${show.title} — ${SITE.name}`,
     description: show.intro,
-    thumbnailUrl: `${SITE.url}/media/${show.cover}-1200.webp`,
+    thumbnailUrl: image,
     contentUrl: `${SITE.url}${video.src}`,
     embedUrl: `${SITE.url}/shows/${show.slug}/`,
     duration: `PT${video.seconds}S`,
@@ -89,7 +95,7 @@ export default async function ShowPage({ params }: Params) {
             alt={`${show.title} — ${show.tagline}`}
             sizes="100vw"
             priority
-            className={`h-full w-full object-cover ${show.slug === 'gzhel' ? 'object-[50%_20%]' : ''}`}
+            className={`h-full w-full object-cover ${show.heroPosition ?? show.coverPosition ?? ''}`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-void via-void/60 to-void/35" />
           <div
@@ -106,9 +112,11 @@ export default async function ShowPage({ params }: Params) {
             <span className="text-bone/70">{CATEGORY_LABEL[show.category]}</span>
           </nav>
 
-          <h1 className="display text-[clamp(2.5rem,12vw,11rem)]">
-            <span className="line-mask"><span>{show.title}</span></span>
-          </h1>
+          <div className="w-full" style={{ containerType: 'inline-size' }}>
+            <h1 className="display" style={{ fontSize: displayTitleSize(show.title) }}>
+              <span className="line-mask"><span>{show.title}</span></span>
+            </h1>
+          </div>
 
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="max-w-xl text-base leading-relaxed text-bone/75 sm:text-lg" data-reveal>
@@ -137,12 +145,6 @@ export default async function ShowPage({ params }: Params) {
               <p className="kicker mb-3">Костюмы</p>
               <p className="text-base leading-relaxed text-bone/80">{show.costume}</p>
             </div>
-
-            {show.coverFromVideo && (
-              <p className="mt-10 max-w-xl text-sm leading-relaxed text-ash" data-reveal>
-                Обложка — кадр из видеозаписи номера: фотосессия этой постановки ещё не снималась.
-              </p>
-            )}
           </div>
 
           {/* Facts are the same for every piece — they come from the price list,
@@ -152,7 +154,9 @@ export default async function ShowPage({ params }: Params) {
               { label: 'Категория', value: CATEGORY_LABEL[show.category] },
               { label: 'Базовый состав', value: '4 артистки' },
               { label: 'Доп. артист', value: 'Москва +15 000 ₽ · Екатеринбург +5 000 ₽' },
-              { label: 'Кадров в архиве', value: String(1 + show.stills.length) },
+              ...(show.awaitingPhoto
+                ? []
+                : [{ label: 'Кадров в архиве', value: String(1 + show.stills.length) }]),
             ].map((fact) => (
               <div key={fact.label} className="flex items-baseline justify-between gap-6 py-5" data-reveal>
                 <dt className="kicker">{fact.label}</dt>
@@ -222,9 +226,15 @@ export default async function ShowPage({ params }: Params) {
           className="h-full w-full object-cover opacity-40 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-void via-void/50 to-void/40" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] text-center">
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] text-center"
+          style={{ containerType: 'inline-size' }}
+        >
           <p className="kicker mb-5">Следующая постановка</p>
-          <span className="display text-[clamp(2rem,8vw,6.5rem)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+          <span
+            className="display block w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
+            style={{ fontSize: displayTitleSize(next.title, { preferred: '8vw', max: '6.5rem', min: '1.75rem' }) }}
+          >
             {next.title}
           </span>
           <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ash">

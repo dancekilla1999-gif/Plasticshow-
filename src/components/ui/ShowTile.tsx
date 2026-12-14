@@ -6,6 +6,7 @@ import { Media } from './Media';
 import { HoverVideo } from './HoverVideo';
 import { CATEGORY_LABEL, type Show } from '@/content/shows';
 import { hasVideo } from '@/content/videos';
+import { displayTitleSize } from '@/lib/displayTitle';
 
 /**
  * Catalogue tile. On hover the photograph scales behind a fixed frame, a
@@ -40,7 +41,7 @@ export function ShowTile({
         alt={`${show.title} — ${show.tagline}`}
         sizes={sizes}
         priority={eager}
-        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+        className={`h-full w-full object-cover ${show.coverPosition ?? ''} transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]`}
       />
 
       {video && <HoverVideo src={`/video/${show.slug}.mp4`} active={hover} />}
@@ -54,9 +55,14 @@ export function ShowTile({
         style={{ background: `linear-gradient(160deg, transparent 35%, ${show.palette[1]})` }}
       />
 
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8" style={{ containerType: 'inline-size' }}>
         <p className="kicker mb-3 text-bone/50">{CATEGORY_LABEL[show.category]}</p>
-        <h3 className="display text-[clamp(1.3rem,2.6vw,2.3rem)] leading-none">{show.title}</h3>
+        <h3
+          className="display leading-none"
+          style={{ fontSize: displayTitleSize(show.title, { preferred: '2.6vw', max: '2.3rem', min: '1.15rem' }) }}
+        >
+          {show.title}
+        </h3>
         {/* Tagline slides up out of its own mask on hover. */}
         <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grid-rows-[1fr]">
           <span className="overflow-hidden">

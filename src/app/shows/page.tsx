@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/layout/PageHero';
 import { ShowCatalogue } from '@/components/shows/ShowCatalogue';
 import { CTABand } from '@/components/ui/CTABand';
-import { SHOWS } from '@/content/shows';
+import { LISTED_SHOWS } from '@/content/shows';
 import { SITE } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Репертуар',
   description:
-    'Девять постановок Plastic Show: ЧЁРНАЯ РОЗА, MATRIX, КРИСТАЛЛ, RED VELVET, БЕЛЫЙ БАЛ, ХОХЛОМА, БЕЛЫЙ ЛЕБЕДЬ, НОВОГОДНЕЕ КАБАРЕ, НУАР.',
+    'Репертуар Plastic Show: готовые номера под площадку и хронометраж — фолк, fashion, классика, трибьюты и новогодние постановки.',
   alternates: { canonical: '/shows' },
 };
 
@@ -16,7 +16,7 @@ const listSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Репертуар Plastic Show',
-  itemListElement: SHOWS.map((show, i) => ({
+  itemListElement: LISTED_SHOWS.map((show, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: show.title,
@@ -33,7 +33,7 @@ export default function ShowsPage() {
       />
 
       <PageHero
-        kicker={`Репертуар · ${SHOWS.length} постановок`}
+        kicker={`Репертуар · ${LISTED_SHOWS.length} постановок`}
         title="Каждое шоу — свой мир"
         lead="Готовые номера, которые адаптируются под вашу площадку, хронометраж и палитру. Откройте постановку, чтобы увидеть концепцию, костюмы и состав."
         media="rozy-tsvety-13"

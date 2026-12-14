@@ -32,7 +32,7 @@ export function videoFor(show: Show): ShowVideo | null {
   return { show, src: `/video/${show.slug}.mp4`, poster: show.cover, portrait: meta.h > meta.w, ...meta };
 }
 
-export const SHOW_VIDEOS: ShowVideo[] = SHOWS.map(videoFor).filter(
+export const SHOW_VIDEOS: ShowVideo[] = SHOWS.filter((show) => !show.hidden).map(videoFor).filter(
   (v): v is ShowVideo => v !== null,
 );
 

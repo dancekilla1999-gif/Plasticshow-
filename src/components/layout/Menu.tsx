@@ -170,7 +170,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
           <div className="hidden sm:block">
             <p className="kicker mb-3">Избранное из репертуара</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {SHOWS.filter((s) => s.featured).map((show) => (
+              {SHOWS.filter((s) => s.featured && !s.hidden).map((show) => (
                 <li key={show.slug}>
                   <Link
                     href={`/shows/${show.slug}`}
